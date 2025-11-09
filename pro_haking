@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PRO HAKING - اهلاً بك</title>
+  <style>
+    :root{--bg1:#0f172a;--bg2:#0b1220;--accent:#06b6d4}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--bg1),var(--bg2));color:#eef2ff}
+    .card{width:min(980px,94%);padding:36px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01));backdrop-filter:blur(6px);box-shadow:0 8px 30px rgba(2,6,23,0.6);display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:center}
+    .brand{display:flex;flex-direction:column;gap:14px}
+    h1{margin:0;font-size:clamp(28px,4.5vw,44px);letter-spacing:1px}
+    p.lead{margin:0;opacity:0.85}
+    .logo{display:inline-flex;align-items:center;gap:10px}
+    .logo .mark{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:grid;place-items:center;font-weight:700;color:#021124}
+    .right{display:flex;flex-direction:column;gap:12px;align-items:center}
+    .btn{padding:10px 16px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.08);cursor:pointer;font-weight:600}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),#7c3aed);color:#021124;border:none}
+    footer{grid-column:1/-1;margin-top:6px;color:rgba(238,242,255,0.55);font-size:13px}
+    @media (max-width:880px){.card{grid-template-columns:1fr;text-align:center}.right{flex-direction:row;justify-content:center}}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="brand">
+      <div class="logo">
+        <div class="mark">PH</div>
+        <div>
+          <div style="font-weight:700">PRO HAKING</div>
+          <div style="font-size:13px;opacity:0.85">مرحباً بك في موقعنا</div>
+        </div>
+      </div>
+
+      <h1>اهلاً بك في موقع <span style="color:var(--accent)">PRO HAKING</span></h1>
+      <p class="lead">صفحة بسيطة تُرحب بزوار موقعك. يمكنك تعديل النص، الألوان، أو إضافة روابط بسهولة.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn primary" onclick="copyText()">نسخ النص</button>
+        <button class="btn" onclick="downloadHTML()">تحميل الصفحة</button>
+      </div>
+    </div>
+
+    <div class="right">
+      <div style="max-width:300px">
+        <p style="margin:0 0 8px 0;font-weight:600">معاينة</p>
+        <div style="padding:14px;border-radius:12px;background:rgba(2,6,23,0.45);min-height:120px;display:flex;align-items:center;justify-content:center">
+          <div style="text-align:center">
+            <div style="font-size:20px;font-weight:700">اهلاً بك</div>
+            <div style="opacity:0.8">في موقع PRO HAKING</div>
+          </div>
+        </div>
+      </div>
+      <small style="opacity:0.8">RTL / Arabic direction enabled</small>
+    </div>
+
+    <footer>للمساعدة: عدّل الملف ثم افتحه في المتصفح أو ارفعه على استضافة (GitHub Pages, Netlify) أو أدرجه في Google Sites عبر رابط مستضاف.</footer>
+  </div>
+
+  <script>
+    function copyText(){
+      navigator.clipboard.writeText('اهلاً بك في موقع PRO HAKING').then(()=>{
+        alert('تم نسخ النص إلى الحافظة');
+      });
+    }
+    function downloadHTML(){
+      const blob = new Blob([document.documentElement.outerHTML], {type:'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'pro_haking_welcome.html';
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
